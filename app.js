@@ -1,0 +1,85 @@
+
+const LS='doa-reminder-v1';
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
+function save(s){localStorage.setItem(LS,JSON.stringify(s))}
+let state=load();
+state.slots=state.slots||{};
+SLOTS.forEach(s=>{ if(!state.slots[s.id]) state.slots[s.id]={time:s.time,on:true,index:0}; });
+state.done=state.done||{}; state.favs=state.favs||[]; state.streak=state.streak||{count:0,last:''};
+save(state);
+const today=()=>new Date().toISOString().slice(0,10);
+function renderSlots(){
+  const el=document.getElementById('slots'); el.innerHTML='';
+  SLOTS.forEach(s=>{
+    const st=state.slots[s.id];
+    const div=document.createElement('div'); div.className='slot';
+    div.innerHTML=`<div><b>${s.label}</b><div class="small">Poster ${st.index+1} of 10 next${state.done[today()]&&state.done[today()][s.id]?' · Ameen said today ✓':''}</div></div>
+    <div><input type="time" value="${st.time}" data-slot="${s.id}"> <label><input type="checkbox" data-on="${s.id}" ${st.on?'checked':''}> On</label></div>`;
+    el.appendChild(div);
+  });
+  el.querySelectorAll('input[type=time]').forEach(i=>i.onchange=e=>{state.slots[e.target.dataset.slot].time=e.target.value;save(state);});
+  el.querySelectorAll('input[data-on]').forEach(i=>i.onchange=e=>{state.slots[e.target.dataset.on].on=e.target.checked;save(state);});
+  updateCount();
+}
+function updateCount(){
+  const d=state.done[today()]||{}; const n=Object.keys(d).length;
+  document.getElementById('today').textContent=`Today: ${n} of 5 · Streak: ${state.streak.count} day${state.streak.count===1?'':'s'}`;
+}
+function showDoa(slotId){
+  const items=DOAS.filter(x=>x.slot===slotId);
+  const st=state.slots[slotId];
+  const item=items[st.index % items.length];
+  st.index=(st.index+1)%items.length; save(state); renderSlots();
+  showPoster(item);
+}
+function showPoster(item){
+  const el=document.getElementById('poster');
+  el.dataset.slot=item.slot; el.dataset.num=item.num;
+  el.innerHTML=`
+  <div class="poster" id="flip">
+    <div><b>${item.title}</b> · ${item.slot} ${item.num} / 10</div>
+    <div class="arabic-box"><div class="arabic">${item.arabic}</div></div>
+    <div class="small">Tap the poster to flip and learn</div>
+    <div id="learn" class="hidden">
+      <div class="how"><b>HOW TO READ</b><div><i>${item.translit}</i></div></div>
+      <div class="how"><b>ENGLISH</b><div>${item.english}</div></div>
+      <div class="small">${item.repeat}</div>
+    </div>
+  </div>
+  <p><button class="primary" id="ameen">Ameen — I have read it</button>
+  <button class="gold" id="fav">♡ Favourite</button></p>`;
+  document.getElementById('flip').onclick=e=>{ if(e.target.closest('button'))return; document.getElementById('learn').classList.toggle('hidden'); };
+  document.getElementById('ameen').onclick=()=>{
+    const t=today(); state.done[t]=state.done[t]||{}; state.done[t][item.slot]=true;
+    if(state.streak.last!==t){ const y=new Date(Date.now()-86400000).toISOString().slice(0,10); state.streak.count=(state.streak.last===y)?state.streak.count+1:1; state.streak.last=t; }
+    save(state); updateCount(); renderSlots();
+    document.getElementById('ameen').textContent='Ameen ✓ recorded';
+  };
+  const key=item.slot+'-'+item.num;
+  const favBtn=document.getElementById('fav');
+  const refreshFav=()=>{ favBtn.textContent=state.favs.includes(key)?'♥ Favourited':'♡ Favourite'; };
+  refreshFav();
+  favBtn.onclick=()=>{ state.favs=state.favs.includes(key)?state.favs.filter(x=>x!==key):[...state.favs,key]; save(state); refreshFav(); renderFavs(); };
+  el.scrollIntoView({behavior:'smooth'});
+}
+function renderFavs(){
+  const el=document.getElementById('favs'); el.innerHTML='';
+  if(!state.favs.length){ el.innerHTML='<p class="small">No favourites yet. Tap the heart on a doa to save it here.</p>'; return; }
+  state.favs.forEach(k=>{
+    const [slot,num]=k.split('-');
+    const item=DOAS.find(x=>x.slot===slot&&x.num===num); if(!item)return;
+    const b=document.createElement('button'); b.textContent=`${item.slot} ${num} — ${item.title}`; b.onclick=()=>showPoster(item); el.appendChild(b);
+  });
+}
+document.getElementById('showNow').onclick=()=>{
+  const now=new Date(); const h=now.getHours();
+  const slot = h<10?'morning': h<13?'noon': h<16?'afternoon': h<19?'evening':'sleep';
+  showDoa(slot);
+};
+document.getElementById('tabToday').onclick=()=>{document.getElementById('viewToday').classList.remove('hidden');document.getElementById('viewFavs').classList.add('hidden');};
+document.getElementById('tabFavs').onclick=()=>{document.getElementById('viewToday').classList.add('hidden');document.getElementById('viewFavs').classList.remove('hidden');renderFavs();};
+setInterval(()=>{
+  const now=new Date(); const hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  SLOTS.forEach(s=>{ const st=state.slots[s.id]; if(st.on && st.time===hh && !(state.done[today()]&&state.done[today()][s.id])) showDoa(s.id); });
+},30000);
+renderSlots(); renderFavs();

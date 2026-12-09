@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do'a Reminder App</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header>
+<div class="arabic bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div><i>Bismillahir-Rahmanir-Raheem</i><br>In the name of Allah, the Most Gracious, the Most Merciful</div>
+<h1>Do'a Reminder App</h1>
+<div class="verse"><div class="arabic">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div><div>So remember Me; I will remember you. And be grateful to Me and do not deny Me.<br><small>Surah Al-Baqarah 2:152</small></div></div>
+<p id="today"></p>
+<p><button class="primary" id="showNow">Show a do'a now</button></p>
+</header>
+<main>
+<div class="tabs"><button id="tabToday" class="active">Today</button><button id="tabFavs">Favourites</button></div>
+<div id="viewToday">
+<div id="poster" class="card"><p>Tap “Show a do'a now” to see a do'a, or wait for your reminder time. While this page is open, a do'a will pop up at each switched-on time.</p></div>
+<h2>Reminder slots</h2><div id="slots"></div>
+<p class="small">Times are in your phone's local time. Change a time or switch a slot off, and it is saved on this device. A closed web page cannot push a notification on its own — keep the page open, or add it to your home screen.</p>
+</div>
+<div id="viewFavs" class="hidden"><h2>Favourites</h2><div id="favs"></div></div>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

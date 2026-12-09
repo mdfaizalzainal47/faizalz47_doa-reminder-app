@@ -1,0 +1,24 @@
+
+*{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;background:#fff8ec;color:#222}
+header{text-align:center;padding:28px 16px 16px;background:linear-gradient(180deg,#ffe3b3,#fff8ec)}
+header h1{margin:8px 0 4px;font-size:30px;color:#1e2a4a}
+.arabic{font-family:'Noto Naskh Arabic','Amiri',serif;direction:rtl;font-size:28px;line-height:1.8}
+.bismillah{font-size:30px;color:#1e2a4a}
+.verse{max-width:640px;margin:14px auto 0;background:#fff;border:2px solid #d9a441;border-radius:14px;padding:14px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:2px solid #d9a441;border-radius:18px;padding:18px;margin:14px 0}
+button{font-family:inherit;font-size:16px;padding:10px 16px;border-radius:24px;border:0;cursor:pointer}
+.primary{background:#1e2a4a;color:#ffe9a8}
+.gold{background:#f6a93b;color:#222}
+.slot{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e8c97a;border-radius:12px;padding:12px;margin:8px 0}
+.slot input[type=time]{font-size:16px;padding:6px}
+.poster{cursor:pointer;text-align:center}
+.poster .arabic-box{background:#1e2a4a;color:#ffedbe;border-radius:14px;padding:18px;margin-top:12px}
+.how{background:#fff1d6;border-left:4px solid #f6a93b;border-radius:8px;padding:12px;text-align:left;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.small{color:#666;font-size:14px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{background:#eee}
+.tabs button.active{background:#1e2a4a;color:#fff}
+.hidden{display:none}
