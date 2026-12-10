@@ -12,8 +12,14 @@ button{font-family:inherit;font-size:16px;padding:10px 16px;border-radius:24px;b
 .gold{background:#f6a93b;color:#222}
 .slot{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e8c97a;border-radius:12px;padding:12px;margin:8px 0}
 .slot input[type=time]{font-size:16px;padding:6px}
-.poster{cursor:pointer;text-align:center}
+.poster{cursor:pointer;text-align:center;border-radius:18px;padding:16px}
+.poster img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .poster .arabic-box{background:#1e2a4a;color:#ffedbe;border-radius:14px;padding:18px;margin-top:12px}
+.poster-morning{background:linear-gradient(180deg,#ffe8c2,#ffc98a 55%,#ff9e5e);border:3px solid #d9a441}
+.poster-noon{background:linear-gradient(180deg,#bfe6ff,#5fb8ff 55%,#ffe98a);border:3px solid #2a7fc2}
+.poster-afternoon{background:linear-gradient(180deg,#ffe0b3,#e88a3c 55%,#8a3b12);border:3px solid #b85c1e}
+.poster-evening{background:linear-gradient(180deg,#7b4b94,#e86a5a 55%,#ffb26b);border:3px solid #8a4b94}
+.poster-sleep{background:linear-gradient(180deg,#0b1230,#1e2a5a 60%,#3a4a8a);border:3px solid #8d9fe8;color:#dbe4ff}
 .how{background:#fff1d6;border-left:4px solid #f6a93b;border-radius:8px;padding:12px;text-align:left;margin-top:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}

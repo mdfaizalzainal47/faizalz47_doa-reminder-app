@@ -36,9 +36,10 @@ function showPoster(item){
   const el=document.getElementById('poster');
   el.dataset.slot=item.slot; el.dataset.num=item.num;
   el.innerHTML=`
-  <div class="poster" id="flip">
+  <div class="poster poster-${item.slot}" id="flip">
     <div><b>${item.title}</b> · ${item.slot} ${item.num} / 10</div>
-    <div class="arabic-box"><div class="arabic">${item.arabic}</div></div>
+    <img id="posterImg" alt="${item.title} poster" src="">
+    <div class="arabic-box" id="posterText" style="display:none"><div class="arabic">${item.arabic}</div></div>
     <div class="small">Tap the poster to flip and learn</div>
     <div id="learn" class="hidden">
       <div class="how"><b>HOW TO READ</b><div><i>${item.translit}</i></div></div>
@@ -48,7 +49,8 @@ function showPoster(item){
   </div>
   <p><button class="primary" id="ameen">Ameen — I have read it</button>
   <button class="gold" id="fav">♡ Favourite</button></p>`;
-  document.getElementById('flip').onclick=e=>{ if(e.target.closest('button'))return; document.getElementById('learn').classList.toggle('hidden'); };
+  fetch(`posters/${item.slot}/${item.num}.b64`).then(r=>r.text()).then(b64=>{ const img=document.getElementById('posterImg'); if(img) img.src='data:image/png;base64,'+b64.trim(); }).catch(()=>{ const t=document.getElementById('posterText'); if(t) t.style.display='block'; const img=document.getElementById('posterImg'); if(img) img.style.display='none'; });
+  document.getElementById('flip').onclick=e=>{ if(e.target.closest('button'))return; document.getElementById('learn').classList.toggle('hidden'); const img=document.getElementById('posterImg'); if(img) img.style.display=document.getElementById('learn').classList.contains('hidden')?'block':'none'; };
   document.getElementById('ameen').onclick=()=>{
     const t=today(); state.done[t]=state.done[t]||{}; state.done[t][item.slot]=true;
     if(state.streak.last!==t){ const y=new Date(Date.now()-86400000).toISOString().slice(0,10); state.streak.count=(state.streak.last===y)?state.streak.count+1:1; state.streak.last=t; }

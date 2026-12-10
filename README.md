@@ -35,5 +35,8 @@ a notification to the phone on its own.
 ## Photo bank
 The 50 poster PNGs are the photo bank for this app, in the folders
 Morning_Doas, Noon_Doas, Afternoon_3pm_Doas, Evening_6pm_Doas and
-Before_Sleep_Doas. This GitHub version shows the same do'as as text,
-with the same colours for each time, so it runs without binary files.
+Before_Sleep_Doas. In this repo each poster is stored in
+posters/<slot>/<num>.b64 as base64 text, and the app decodes it in the
+browser and shows the exact poster image, with its own backdrop design
+for morning, noon, 3 pm, 6 pm and before sleep. Tap a poster to flip
+to the learn view, with how to read it and the English translation.
