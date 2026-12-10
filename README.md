@@ -18,7 +18,8 @@ poster with Arabic, how to read it, and English translation.
 - 50 do'as: 10 each for morning, noon, 3 pm, 6 pm and before sleep
 - Each slot rotates through its 10 do'as
 - Changeable times, on/off per slot
-- "Show a do'a now" test button
+- "Show a do'a now" test button, showing the do'a for the current time
+- "Next [period] Doa" button to see the other do'as for that same period
 - Tap a poster to flip and learn
 - Ameen button, with today's count (x of 5) and a daily streak
 - Favourites, saved on the device

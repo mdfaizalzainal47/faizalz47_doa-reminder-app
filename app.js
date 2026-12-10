@@ -48,7 +48,8 @@ function showPoster(item){
     </div>
   </div>
   <p><button class="primary" id="ameen">Ameen — I have read it</button>
-  <button class="gold" id="fav">♡ Favourite</button></p>`;
+  <button class="gold" id="fav">♡ Favourite</button>
+  <button class="gold" id="nextDoa">Next ${(SLOTS.find(s=>s.id===item.slot)||{}).label||item.slot} Doa</button></p>`;
   fetch(`posters/${item.slot}/${item.num}.b64`).then(r=>r.text()).then(b64=>{ const img=document.getElementById('posterImg'); if(img) img.src='data:image/png;base64,'+b64.trim(); }).catch(()=>{ const t=document.getElementById('posterText'); if(t) t.style.display='block'; const img=document.getElementById('posterImg'); if(img) img.style.display='none'; });
   document.getElementById('flip').onclick=e=>{ if(e.target.closest('button'))return; document.getElementById('learn').classList.toggle('hidden'); const img=document.getElementById('posterImg'); if(img) img.style.display=document.getElementById('learn').classList.contains('hidden')?'block':'none'; };
   document.getElementById('ameen').onclick=()=>{
@@ -62,6 +63,7 @@ function showPoster(item){
   const refreshFav=()=>{ favBtn.textContent=state.favs.includes(key)?'♥ Favourited':'♡ Favourite'; };
   refreshFav();
   favBtn.onclick=()=>{ state.favs=state.favs.includes(key)?state.favs.filter(x=>x!==key):[...state.favs,key]; save(state); refreshFav(); renderFavs(); };
+  document.getElementById('nextDoa').onclick=()=>showDoa(item.slot);
   el.scrollIntoView({behavior:'smooth'});
 }
 function renderFavs(){
