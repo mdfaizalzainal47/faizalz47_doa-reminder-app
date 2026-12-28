@@ -24,7 +24,7 @@ poster with Arabic, how to read it, and English translation.
 - Ameen button, with today's count (x of 5) and a daily streak
 - Favourites, saved on the device
 - Healing & Sustenance: 5 posters — sickness that cannot be cured (Al-Anbiya 21:83), clear eyesight, Beri Makan Ruhmu, Prophet Muhammad's do'a for healing, and complete health (afiyah)
-- Daily Hope & Rizq: Surah Ad-Duhaa 93:4 poster, and Ya Razzaqu, Ya Fattahu, Ya Kareemu daily dhikr poster with an animated zikir beads counter (tap to count to 40, beads move as you tap, with Reset)
+- Daily Hope & Rizq (8 do'as, incl. wealth do'a with counter to 7, mother, child speech, salah, difficulties): Surah Ad-Duhaa 93:4 poster, and Ya Razzaqu, Ya Fattahu, Ya Kareemu daily dhikr poster with an animated zikir beads counter (tap to count to 40, beads move as you tap, with Reset)
 
 ## Run it
 Open `index.html` in a browser, or open the GitHub Pages link for this
