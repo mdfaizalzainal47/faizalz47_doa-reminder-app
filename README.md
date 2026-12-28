@@ -23,6 +23,7 @@ poster with Arabic, how to read it, and English translation.
 - Tap a poster to flip and learn
 - Ameen button, with today's count (x of 5) and a daily streak
 - Favourites, saved on the device
+- Daily Hope & Rizq: Surah Ad-Duhaa 93:4 poster, and Ya Razzaqu, Ya Fattahu, Ya Kareemu daily dhikr poster with an animated zikir beads counter (tap to count to 40, beads move as you tap, with Reset)
 
 ## Run it
 Open `index.html` in a browser, or open the GitHub Pages link for this
@@ -34,7 +35,7 @@ Reminders pop up while the page is open. A closed web page cannot push
 a notification to the phone on its own.
 
 ## Photo bank
-The 50 poster PNGs are the photo bank for this app, in the folders
+The 50 poster PNGs, plus the 2 Daily Hope & Rizq posters, are the photo bank for this app, in the folders
 Morning_Doas, Noon_Doas, Afternoon_3pm_Doas, Evening_6pm_Doas and
 Before_Sleep_Doas. In this repo each poster is stored in
 posters/<slot>/<num>.b64 as base64 text, and the app decodes it in the

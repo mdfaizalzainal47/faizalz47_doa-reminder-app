@@ -1,4 +1,8 @@
 
+const ENHANCEMENTS=[
+ {slot:'hope',num:'01',title:'Your Future Will Be Better Than Your Past',arabic:'وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ',translit:'Wa lal-ākhiratu khayrun laka minal-ūlā',english:'And the Hereafter is better for you than the first [life]. — Surah Ad-Duhaa 93:4',repeat:'A reminder of hope from Allah'},
+ {slot:'hope',num:'02',title:'Ya Razzaqu, Ya Fattahu, Ya Kareemu',arabic:'يَا رَزَّاقُ، يَا فَتَّاحُ، يَا كَرِيمُ',translit:'Ya Razzaqu, Ya Fattahu, Ya Kareemu',english:'O Provider, O Opener, O Most Generous. A daily dhikr asking Allah for halal provision and opened doors.',repeat:'Repeat around 40 times every day',counter:40}
+];
 const LS='doa-reminder-v1';
 function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
 function save(s){localStorage.setItem(LS,JSON.stringify(s))}
@@ -37,7 +41,7 @@ function showPoster(item){
   el.dataset.slot=item.slot; el.dataset.num=item.num;
   el.innerHTML=`
   <div class="poster poster-${item.slot}" id="flip">
-    <div><b>${item.title}</b> · ${item.slot} ${item.num} / 10</div>
+    <div><b>${item.title}</b>${item.slot==='hope'?' · Daily Hope &amp; Rizq':` · ${item.slot} ${item.num} / 10`}</div>
     <img id="posterImg" alt="${item.title} poster" src="">
     <div class="arabic-box" id="posterText" style="display:none"><div class="arabic">${item.arabic}</div></div>
     <div class="small">Tap the poster to flip and learn</div>
@@ -47,13 +51,19 @@ function showPoster(item){
       <div class="small">${item.repeat}</div>
     </div>
   </div>
+  ${item.counter?`<div class="beads-wrap" aria-label="Zikir beads counter">
+    <div class="beads-ring" id="beadsRing">${Array.from({length:item.counter},(_,i)=>`<span class="bead" style="--i:${i};--n:${item.counter}"></span>`).join('')}<span class="beads-marker">◆</span></div>
+    <p><button class="count-btn" id="countBtn">TAP TO COUNT • 0 / ${item.counter}</button></p>
+    <p class="small" id="countMsg">Tap the gold button each time you recite. The zikir beads move as you tap.</p>
+    <p><button class="gold" id="countReset">Reset</button></p>
+  </div>`:''}
   <p><button class="primary" id="ameen">Ameen — I have read it</button>
   <button class="gold" id="fav">♡ Favourite</button>
-  <button class="gold" id="nextDoa">Next ${(SLOTS.find(s=>s.id===item.slot)||{}).label||item.slot} Doa</button></p>`;
+  ${item.slot==='hope'?'':`<button class="gold" id="nextDoa">Next ${(SLOTS.find(s=>s.id===item.slot)||{}).label||item.slot} Doa</button>`}</p>`;
   fetch(`posters/${item.slot}/${item.num}.b64`).then(r=>r.text()).then(b64=>{ const img=document.getElementById('posterImg'); if(img) img.src='data:image/png;base64,'+b64.trim(); }).catch(()=>{ const t=document.getElementById('posterText'); if(t) t.style.display='block'; const img=document.getElementById('posterImg'); if(img) img.style.display='none'; });
   document.getElementById('flip').onclick=e=>{ if(e.target.closest('button'))return; document.getElementById('learn').classList.toggle('hidden'); const img=document.getElementById('posterImg'); if(img) img.style.display=document.getElementById('learn').classList.contains('hidden')?'block':'none'; };
   document.getElementById('ameen').onclick=()=>{
-    const t=today(); state.done[t]=state.done[t]||{}; state.done[t][item.slot]=true;
+    const t=today(); state.done[t]=state.done[t]||{}; if(item.slot!=='hope') state.done[t][item.slot]=true;
     if(state.streak.last!==t){ const y=new Date(Date.now()-86400000).toISOString().slice(0,10); state.streak.count=(state.streak.last===y)?state.streak.count+1:1; state.streak.last=t; }
     save(state); updateCount(); renderSlots();
     document.getElementById('ameen').textContent='Ameen ✓ recorded';
@@ -63,7 +73,20 @@ function showPoster(item){
   const refreshFav=()=>{ favBtn.textContent=state.favs.includes(key)?'♥ Favourited':'♡ Favourite'; };
   refreshFav();
   favBtn.onclick=()=>{ state.favs=state.favs.includes(key)?state.favs.filter(x=>x!==key):[...state.favs,key]; save(state); refreshFav(); renderFavs(); };
-  document.getElementById('nextDoa').onclick=()=>showDoa(item.slot);
+  const nextBtn=document.getElementById('nextDoa'); if(nextBtn) nextBtn.onclick=()=>showDoa(item.slot);
+  if(item.counter){
+    let count=0; const ring=document.getElementById('beadsRing'); const beads=[...ring.querySelectorAll('.bead')];
+    const btn=document.getElementById('countBtn'); const msg=document.getElementById('countMsg');
+    const paint=()=>{
+      ring.style.transform=`rotate(${-count*(360/item.counter)}deg)`;
+      beads.forEach((b,i)=>{ b.classList.toggle('counted',i<count); b.classList.toggle('current',i===count-1); });
+      btn.textContent=count>=item.counter?`ALHAMDULILLAH • ${item.counter} / ${item.counter}`:`TAP TO COUNT • ${count} / ${item.counter}`;
+      msg.textContent=count>=item.counter?'Alhamdulillah — 40 complete. May Allah open halal doors for you.':'Tap the gold button each time you recite. The zikir beads move as you tap.';
+    };
+    btn.onclick=()=>{ if(count<item.counter){ count++; paint(); if(navigator.vibrate) navigator.vibrate(15); } };
+    document.getElementById('countReset').onclick=()=>{ count=0; paint(); };
+    paint();
+  }
   el.scrollIntoView({behavior:'smooth'});
 }
 function renderFavs(){
@@ -71,8 +94,8 @@ function renderFavs(){
   if(!state.favs.length){ el.innerHTML='<p class="small">No favourites yet. Tap the heart on a doa to save it here.</p>'; return; }
   state.favs.forEach(k=>{
     const [slot,num]=k.split('-');
-    const item=DOAS.find(x=>x.slot===slot&&x.num===num); if(!item)return;
-    const b=document.createElement('button'); b.textContent=`${item.slot} ${num} — ${item.title}`; b.onclick=()=>showPoster(item); el.appendChild(b);
+    const item=[...DOAS,...ENHANCEMENTS].find(x=>x.slot===slot&&x.num===num); if(!item)return;
+    const b=document.createElement('button'); b.textContent=item.slot==='hope'?`Daily Hope & Rizq — ${item.title}`:`${item.slot} ${num} — ${item.title}`; b.onclick=()=>showPoster(item); el.appendChild(b);
   });
 }
 document.getElementById('showNow').onclick=()=>{
@@ -80,6 +103,8 @@ document.getElementById('showNow').onclick=()=>{
   const slot = h<10?'morning': h<13?'noon': h<16?'afternoon': h<19?'evening':'sleep';
   showDoa(slot);
 };
+document.getElementById('hopeDuhaa').onclick=()=>showPoster(ENHANCEMENTS[0]);
+document.getElementById('hopeRizq').onclick=()=>showPoster(ENHANCEMENTS[1]);
 document.getElementById('tabToday').onclick=()=>{document.getElementById('viewToday').classList.remove('hidden');document.getElementById('viewFavs').classList.add('hidden');};
 document.getElementById('tabFavs').onclick=()=>{document.getElementById('viewToday').classList.add('hidden');document.getElementById('viewFavs').classList.remove('hidden');renderFavs();};
 setInterval(()=>{
