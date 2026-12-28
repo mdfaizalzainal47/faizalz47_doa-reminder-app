@@ -23,6 +23,7 @@ poster with Arabic, how to read it, and English translation.
 - Tap a poster to flip and learn
 - Ameen button, with today's count (x of 5) and a daily streak
 - Favourites, saved on the device
+- Healing & Sustenance: 5 posters — sickness that cannot be cured (Al-Anbiya 21:83), clear eyesight, Beri Makan Ruhmu, Prophet Muhammad's do'a for healing, and complete health (afiyah)
 - Daily Hope & Rizq: Surah Ad-Duhaa 93:4 poster, and Ya Razzaqu, Ya Fattahu, Ya Kareemu daily dhikr poster with an animated zikir beads counter (tap to count to 40, beads move as you tap, with Reset)
 
 ## Run it

@@ -3,6 +3,7 @@ const ENHANCEMENTS=[
  {slot:'hope',num:'01',title:'Your Future Will Be Better Than Your Past',arabic:'وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ',translit:'Wa lal-ākhiratu khayrun laka minal-ūlā',english:'And the Hereafter is better for you than the first [life]. — Surah Ad-Duhaa 93:4',repeat:'A reminder of hope from Allah'},
  {slot:'hope',num:'02',title:'Ya Razzaqu, Ya Fattahu, Ya Kareemu',arabic:'يَا رَزَّاقُ، يَا فَتَّاحُ، يَا كَرِيمُ',translit:'Ya Razzaqu, Ya Fattahu, Ya Kareemu',english:'O Provider, O Opener, O Most Generous. A daily dhikr asking Allah for halal provision and opened doors.',repeat:'Repeat around 40 times every day',counter:40}
 ];
+const HEALING=[{"slot": "healing", "num": "01", "title": "For Sickness That Cannot Be Cured", "arabic": "رَبِّ أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ", "translit": "Rabbi annī massaniyad-ḍurru wa anta arḥamur-rāḥimīn", "english": "My Lord, adversity has touched me, and You are the Most Merciful of the merciful. — Surah Al-Anbiya 21:83. Read this ayat abundantly, asking Allah for tranquility.", "repeat": "Surah Al-Anbiya 21:83"}, {"slot": "healing", "num": "02", "title": "For Clear Eyesight Until Old Age", "arabic": "اللَّهُمَّ عَافِنِي فِي بَصَرِي لَا إِلَهَ إِلَّا أَنْتَ", "translit": "Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta", "english": "O Allah, grant health to my eyesight. There is no god but You.", "repeat": "A daily amalan for the eyes"}, {"slot": "healing", "num": "03", "title": "Beri Makan Ruhmu Feed Your Soul", "arabic": "الْفَاتِحَة", "translit": "Khusūṣan ilā rūḥī wal-jasadī (say your name bin/binti …), Al-Fatihah 3 times. Assalāmu‘alaika yā rūḥī, assalāmu‘alaika yā jasadī. Assalāmu‘alaika yā rijālul-ghaib, yā nūrullāh, yā nūr Muḥammad.", "english": "A practice for a calm heart: read with focus, eyes closed, right hand on the left chest. After reading, take 3 long breaths. InsyaAllah, the heart feels calm and sustenance opens.", "repeat": "Al-Fatihah 3 times"}, {"slot": "healing", "num": "04", "title": "Prophet Muhammad's Do'a for Healing", "arabic": "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا", "translit": "Allāhumma Rabban-nās, adhibil-ba’sa, ishfi anta ash-shāfī, lā shifā’a illā shifā’uka, shifā’an lā yughādiru saqamā", "english": "O Allah, Lord of mankind, remove the harm. Heal, for You are the Healer. There is no healing except Your healing, a healing that leaves no sickness behind. — HR. Bukhari & Muslim. Keep seeking medical treatment, and ask healing only from Allah.", "repeat": "HR. Bukhari & Muslim"}, {"slot": "healing", "num": "05", "title": "Do'a for Complete Health (Afiyah)", "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ", "translit": "Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta", "english": "O Allah, grant health to my body. O Allah, grant health to my hearing. O Allah, grant health to my eyesight. There is no god but You.", "repeat": "For body, hearing and eyesight"}];
 const LS='doa-reminder-v1';
 function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
 function save(s){localStorage.setItem(LS,JSON.stringify(s))}
@@ -41,7 +42,7 @@ function showPoster(item){
   el.dataset.slot=item.slot; el.dataset.num=item.num;
   el.innerHTML=`
   <div class="poster poster-${item.slot}" id="flip">
-    <div><b>${item.title}</b>${item.slot==='hope'?' · Daily Hope &amp; Rizq':` · ${item.slot} ${item.num} / 10`}</div>
+    <div><b>${item.title}</b>${item.slot==='hope'?' · Daily Hope &amp; Rizq':item.slot==='healing'?' · Healing &amp; Sustenance':` · ${item.slot} ${item.num} / 10`}</div>
     <img id="posterImg" alt="${item.title} poster" src="">
     <div class="arabic-box" id="posterText" style="display:none"><div class="arabic">${item.arabic}</div></div>
     <div class="small">Tap the poster to flip and learn</div>
@@ -59,11 +60,11 @@ function showPoster(item){
   </div>`:''}
   <p><button class="primary" id="ameen">Ameen — I have read it</button>
   <button class="gold" id="fav">♡ Favourite</button>
-  ${item.slot==='hope'?'':`<button class="gold" id="nextDoa">Next ${(SLOTS.find(s=>s.id===item.slot)||{}).label||item.slot} Doa</button>`}</p>`;
+  ${['hope','healing'].includes(item.slot)?'':`<button class="gold" id="nextDoa">Next ${(SLOTS.find(s=>s.id===item.slot)||{}).label||item.slot} Doa</button>`}</p>`;
   fetch(`posters/${item.slot}/${item.num}.b64`).then(r=>r.text()).then(b64=>{ const img=document.getElementById('posterImg'); if(img) img.src='data:image/png;base64,'+b64.trim(); }).catch(()=>{ const t=document.getElementById('posterText'); if(t) t.style.display='block'; const img=document.getElementById('posterImg'); if(img) img.style.display='none'; });
   document.getElementById('flip').onclick=e=>{ if(e.target.closest('button'))return; document.getElementById('learn').classList.toggle('hidden'); const img=document.getElementById('posterImg'); if(img) img.style.display=document.getElementById('learn').classList.contains('hidden')?'block':'none'; };
   document.getElementById('ameen').onclick=()=>{
-    const t=today(); state.done[t]=state.done[t]||{}; if(item.slot!=='hope') state.done[t][item.slot]=true;
+    const t=today(); state.done[t]=state.done[t]||{}; if(!['hope','healing'].includes(item.slot)) state.done[t][item.slot]=true;
     if(state.streak.last!==t){ const y=new Date(Date.now()-86400000).toISOString().slice(0,10); state.streak.count=(state.streak.last===y)?state.streak.count+1:1; state.streak.last=t; }
     save(state); updateCount(); renderSlots();
     document.getElementById('ameen').textContent='Ameen ✓ recorded';
@@ -94,8 +95,8 @@ function renderFavs(){
   if(!state.favs.length){ el.innerHTML='<p class="small">No favourites yet. Tap the heart on a doa to save it here.</p>'; return; }
   state.favs.forEach(k=>{
     const [slot,num]=k.split('-');
-    const item=[...DOAS,...ENHANCEMENTS].find(x=>x.slot===slot&&x.num===num); if(!item)return;
-    const b=document.createElement('button'); b.textContent=item.slot==='hope'?`Daily Hope & Rizq — ${item.title}`:`${item.slot} ${num} — ${item.title}`; b.onclick=()=>showPoster(item); el.appendChild(b);
+    const item=[...DOAS,...ENHANCEMENTS,...HEALING].find(x=>x.slot===slot&&x.num===num); if(!item)return;
+    const b=document.createElement('button'); b.textContent=item.slot==='hope'?`Daily Hope & Rizq — ${item.title}`:item.slot==='healing'?`Healing & Sustenance — ${item.title}`:`${item.slot} ${num} — ${item.title}`; b.onclick=()=>showPoster(item); el.appendChild(b);
   });
 }
 document.getElementById('showNow').onclick=()=>{
@@ -103,6 +104,7 @@ document.getElementById('showNow').onclick=()=>{
   const slot = h<10?'morning': h<13?'noon': h<16?'afternoon': h<19?'evening':'sleep';
   showDoa(slot);
 };
+HEALING.forEach(item=>{ const b=document.createElement('button'); b.className='hope-card'; b.innerHTML=`<b>${item.title}</b><span>${item.repeat}</span>`; b.onclick=()=>showPoster(item); document.getElementById('healingGrid').appendChild(b); });
 document.getElementById('hopeDuhaa').onclick=()=>showPoster(ENHANCEMENTS[0]);
 document.getElementById('hopeRizq').onclick=()=>showPoster(ENHANCEMENTS[1]);
 document.getElementById('tabToday').onclick=()=>{document.getElementById('viewToday').classList.remove('hidden');document.getElementById('viewFavs').classList.add('hidden');};
