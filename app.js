@@ -104,9 +104,15 @@ document.getElementById('showNow').onclick=()=>{
   const slot = h<10?'morning': h<13?'noon': h<16?'afternoon': h<19?'evening':'sleep';
   showDoa(slot);
 };
-HEALING.forEach(item=>{ const b=document.createElement('button'); b.className='hope-card'; b.innerHTML=`<b>${item.title}</b><span>${item.repeat}</span>`; b.onclick=()=>showPoster(item); document.getElementById('healingGrid').appendChild(b); });
-document.getElementById('hopeDuhaa').onclick=()=>showPoster(ENHANCEMENTS[0]);
-document.getElementById('hopeRizq').onclick=()=>showPoster(ENHANCEMENTS[1]);
+function openCategory(title,items){
+  document.getElementById('catTitle').textContent=title;
+  const grid=document.getElementById('catGrid'); grid.innerHTML='';
+  items.forEach(item=>{ const b=document.createElement('button'); b.className='hope-card'; b.innerHTML=`<b>${item.title}</b><span>${item.repeat}</span>`; b.onclick=()=>showPoster(item); grid.appendChild(b); });
+  const view=document.getElementById('categoryView'); view.classList.remove('hidden'); view.scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('catHope').onclick=()=>openCategory('Daily Hope & Rizq',ENHANCEMENTS);
+document.getElementById('catHealing').onclick=()=>openCategory('Healing & Sustenance',HEALING);
+document.getElementById('catBack').onclick=()=>document.getElementById('categoryView').classList.add('hidden');
 document.getElementById('tabToday').onclick=()=>{document.getElementById('viewToday').classList.remove('hidden');document.getElementById('viewFavs').classList.add('hidden');};
 document.getElementById('tabFavs').onclick=()=>{document.getElementById('viewToday').classList.add('hidden');document.getElementById('viewFavs').classList.remove('hidden');renderFavs();};
 setInterval(()=>{

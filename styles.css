@@ -43,3 +43,5 @@ button{font-family:inherit;font-size:16px;padding:10px 16px;border-radius:24px;b
 .count-btn:active{transform:scale(.96)}
 
 .poster-healing{background:linear-gradient(180deg,#ffe8c2,#ffc98a 55%,#ff9e5e);border:3px solid #d9a441}
+
+.category-card{width:100%}
